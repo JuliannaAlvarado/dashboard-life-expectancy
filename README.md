@@ -4,7 +4,7 @@ Dashboard interactivo desarrollado con Streamlit para comunicar los hallazgos de
 
 ## Enlace al dashboard
 
-(Aquí se agregará el enlace una vez publicado en Streamlit Community Cloud)
+https://life-expectancy-stage4.streamlit.app
 
 ## Descripción del dataset
 

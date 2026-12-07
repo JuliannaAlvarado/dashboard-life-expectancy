@@ -15,7 +15,7 @@ def cargar_datos():
     return datos
 
 df = cargar_datos()
-
+paleta_status = {'Desarrollado': '#1565C0', 'En desarrollo': '#F57C00'}
 
 # Side-Bar Filtros
 with st.sidebar:
@@ -73,7 +73,7 @@ with tab2:
 
     fig_tendencia = plt.figure(figsize=(9, 5))
     for status in tendencia.columns:
-        plt.plot(tendencia.index, tendencia[status], marker='o', label=status)
+        plt.plot(tendencia.index, tendencia[status], marker='o', label=status, color=paleta_status[status])
     plt.title('Esperanza de vida promedio por año y nivel de desarrollo')
     plt.xlabel('Año')
     plt.ylabel('Esperanza de vida promedio (años)')
@@ -84,7 +84,7 @@ with tab2:
     st.subheader('Relación entre escolaridad y esperanza de vida')
 
     fig_dispersion = plt.figure(figsize=(8, 6))
-    sns.scatterplot(data=df_filtrado, x='Schooling', y='Life expectancy ', hue='Status', alpha=0.6)
+    sns.scatterplot(data=df_filtrado, x='Schooling', y='Life expectancy ', hue='Status', palette=paleta_status, alpha=0.6)
     plt.title('Relación entre años de escolaridad y esperanza de vida, por nivel de desarrollo')
     plt.xlabel('Años de escolaridad')
     plt.ylabel('Esperanza de vida (años)')
